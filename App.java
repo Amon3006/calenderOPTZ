@@ -1,4 +1,4 @@
-package com.calender;
+// package com.calender;
 
 
 
@@ -6,7 +6,9 @@ public class App {
 	
 
 static void display (Date d1) {
-	System.out.println(d1.getDay()+"/"+d1.getMonth()+"/"+d1.getYear());
+	System.out.println("==================Current Date=============");
+	System.out.println("  \t\t "+d1.getDay()+"/"+d1.getMonth()+"/"+d1.getYear());
+	System.out.println("============================================");
 }
 	
 	
@@ -15,10 +17,12 @@ static void display (Date d1) {
 		int choice;
 		do {
 			System.out.println("Enter Choice:\r\n"
-					+ "1 for set Date\r\n"
-					+ "2.for Add Days\r\n"
-					+ "3.for Add Months\r\n"
-					+ "6. to exit");
+					+ "Press 1 to set Date\r\n"
+					+ "Press 2 to Add Days\r\n"
+					+ "Press 3 to Add Months\r\n"
+					+ "Press 4 to Add Years\r\n"
+					+ "Press 5 to compare dates\r\n"
+					+ "Press 6 to exit");
 			
 			choice = ConsoleInput.getInt();
 			
@@ -49,15 +53,30 @@ static void display (Date d1) {
 				d1.addMonths(month);
 				display(d1);
 				break ;
+			case 4:
+				System.out.println("enter months to add");
+				year = ConsoleInput.getInt();
+				d1.addYears(year);
+				display(d1);
+				break ;
+			case 5:
+				System.out.println("enter day of new date");
+				day = ConsoleInput.getInt();
+				System.out.println("enter month of new date");
+				month = ConsoleInput.getInt();
+				System.out.println("enter enter year of new date");
+				year = ConsoleInput.getInt();
 				
-			
+				Date d2 =  new Date(day,month,year);
+				if(d1.isEqualDate(d2)) System.out.println("both dates are equal");
+				else System.out.println("both dates are Unequal");
+				break;
+
+			case 6:
+				System.out.println("Sayonara! Yoiichinichiwo");
+				break;
 			
 			}
-			
-			
-			
-			
-			
 		} while(choice != 6);
 		
 		

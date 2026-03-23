@@ -1,4 +1,4 @@
-package com.calender;
+// package com.calender;
 
 public class Date {
 	int day;
@@ -109,6 +109,21 @@ public class Date {
 		addDays(daysToAdd);
 	}
 
+
+
+	public void addYears(int years){
+		year+= years;
+		checkLeapYear();
+	}
+
+	public boolean isEqualDate(Date d){
+		if(this.day == d.day && this.month == d.month && this.year == d.year) 
+				return true;
+		
+		return false;
+	}
+
+
 	public int getDay() {
 		return day;
 	}
@@ -122,9 +137,5 @@ public class Date {
 	public int getYear() {
 		return year;
 	}
-	
-	
-	
-	
 	
 }
